@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crosspost — post once, publish everywhere</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>Crosspost</h1>
+        <p class="sub">Upload a video once — send it to every connected account.</p>
+      </header>
+
+      <section class="card">
+        <h2>1 &nbsp;Connect your accounts</h2>
+        <div id="accounts" class="accounts">
+          <div class="acct" data-platform="tiktok">
+            <div class="acct-name">🎵 TikTok</div>
+            <div class="acct-state" id="state-tiktok">…</div>
+            <button class="btn" id="btn-tiktok">Connect</button>
+          </div>
+          <div class="acct" data-platform="instagram">
+            <div class="acct-name">📸 Instagram</div>
+            <div class="acct-state" id="state-instagram">…</div>
+            <button class="btn" id="btn-instagram">Connect</button>
+          </div>
+        </div>
+        <p class="hint" id="config-hint"></p>
+      </section>
+
+      <section class="card">
+        <h2>2 &nbsp;Upload &amp; post</h2>
+        <form id="postForm">
+          <label class="field">
+            <span>Video file (.mp4)</span>
+            <input type="file" id="video" name="video" accept="video/mp4,video/*" required />
+          </label>
+
+          <label class="field">
+            <span>Caption</span>
+            <textarea id="caption" name="caption" rows="3" placeholder="Write a caption…"></textarea>
+          </label>
+
+          <fieldset class="field">
+            <span>Post to</span>
+            <label class="chk"><input type="checkbox" name="targets" value="tiktok" /> TikTok</label>
+            <label class="chk"><input type="checkbox" name="targets" value="instagram" /> Instagram</label>
+          </fieldset>
+
+          <button class="btn primary" type="submit" id="postBtn">Post to selected</button>
+        </form>
+        <div id="result" class="result"></div>
+      </section>
+
+      <footer>
+        <span id="baseUrl"></span>
+        <form method="POST" action="/logout" style="display:inline">
+          <button type="submit" class="btn" style="margin-left:12px;padding:4px 10px;font-size:12px">Log out</button>
+        </form>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

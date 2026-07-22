@@ -1,0 +1,27 @@
+# One-click deploy config for Render (https://render.com).
+# In Render: New + → "Blueprint" → connect the repo containing this file.
+# Render reads this and creates the web service automatically.
+services:
+  - type: web
+    name: crosspost-tool
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # Auto-generated strong secret for the session cookie.
+      - key: SESSION_SECRET
+        generateValue: true
+      # These you fill in yourself in the Render dashboard (Environment tab):
+      - key: APP_PASSWORD
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+      - key: INSTAGRAM_APP_ID
+        sync: false
+      - key: INSTAGRAM_APP_SECRET
+        sync: false
